@@ -132,7 +132,7 @@ $('#confirm-voice-order').onclick = () => {
 $('#contact-form').addEventListener('submit', event => {
   event.preventDefault()
   if (!event.currentTarget.reportValidity()) return
-  $('#contact-status').textContent = 'Los campos están completos. Tu consulta todavía no se envió; por ahora podés escribirnos a soporte@holonet.com.ar.'
+  $('#contact-status').textContent = 'Los campos están completos. Tu consulta todavía no se envió; por ahora podés contactarnos por WhatsApp al 11 5730-1987.'
 })
 $('#contact-form').addEventListener('input', () => {
   $('#contact-status').textContent = ''
