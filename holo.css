@@ -1,0 +1,54 @@
+#companion {
+  --size: 74px;
+  position: fixed;
+  z-index: 8;
+  right: 22px;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  width: var(--size);
+  height: var(--size);
+  pointer-events: none;
+}
+#companion button {pointer-events:auto; position:absolute; border-radius:50%}
+.robot {
+  inset:0; background:white;
+  box-shadow:0 6px 25px #182d6240,0 0 0 1px #d8e1ff;
+  transition:transform 1.45s cubic-bezier(.38,0,.23,1);
+}
+.robot svg {width:88%;height:88%;display:block;margin:auto}
+.robot:hover {background:#f4efff}
+.robot:focus-visible,.motion:focus-visible {outline:3px solid #167acf;outline-offset:3px}
+.motion {
+  right:-7px; bottom:-6px; width:27px; height:27px;
+  background:#233f82; color:white; border:2px solid white;
+  box-shadow:0 2px 8px #12296033; font-size:11px;
+}
+.motion:hover {color:white;background:#6741d5}
+#companion.active .robot svg {animation:floatHolo 3s ease-in-out infinite}
+#companion.active .eyes {transform-origin:28px 15px;animation:blinkHolo 4s infinite}
+#companion.active .spark {transform-origin:50px 16px;animation:shineHolo 3s ease-in-out infinite}
+#companion.reading .eyes {animation:lookHolo 1.35s ease-in-out infinite alternate}
+#companion.reading .robot:after {
+  content:'';position:absolute;top:18%;left:9%;width:82%;height:2px;
+  background:linear-gradient(90deg,transparent,#3fffe2,transparent);
+  filter:drop-shadow(0 0 3px #3fffe2);animation:readHolo 1.35s ease-in-out infinite alternate;
+}
+.holo-data {position:relative}
+.holo-data:after {
+  content:'';position:absolute;pointer-events:none;left:0;top:0;width:100%;height:100%;
+  background:linear-gradient(90deg, transparent 35%,#43e8ce55 49%,#58dfcebb 50%,transparent 51%) no-repeat;
+  background-size:300% 100%;animation:scanData 1.4s ease-in-out infinite alternate;
+}
+@keyframes scanData {from{background-position:85% center}to{background-position:15% center}}
+@keyframes floatHolo {50%{transform:translateY(-4px) rotate(-4deg)}}
+@keyframes blinkHolo {0%,43%,48%,100%{transform:scaleY(1)}45%{transform:scaleY(.08)}}
+@keyframes shineHolo {50%{transform:scale(.75) rotate(45deg)}}
+@keyframes lookHolo {from{transform:translate(-6px,-2px)}to{transform:translate(6px,2px)}}
+@keyframes readHolo {to{top:84%}}
+@media(max-width:780px){
+  #companion{--size:55px;right:13px;bottom:max(18px,env(safe-area-inset-bottom))}
+  footer {padding-bottom:95px}
+}
+@media(prefers-reduced-motion:reduce){
+  .robot {transition:none}
+  #companion .motion {display:none}
+}

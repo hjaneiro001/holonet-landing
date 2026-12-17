@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holonet · IA aplicada a la gestión de tu negocio</title>
+<meta name="description" content="Conocé Holonet y consultá ejemplos de ventas, stock y cobros con Holo, tu asistente de gestión.">
+<link rel="icon" href="assets/Holo.svg">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+<script defer src="main.js"></script>
+<link rel="stylesheet" href="holo.css">
+<script defer src="holo.js"></script>
+</head>
+<body id="inicio">
+<header><nav class="wrap">
+<a href="#inicio"><img class="logo" src="assets/blanco.svg" alt="Holonet"></a>
+<div class="links"><a href="#ia">Inteligencia artificial</a><a href="#ventas">Ventas</a><a href="#depositos">Depósitos</a><a href="#planes">Planes</a><a href="#apps">Aplicaciones</a></div>
+<div class="auth-actions"><button class="contact" type="button">Registrarse</button><button class="contact login" type="button">Iniciar sesión</button></div>
+</nav></header>
+<main>
+<section class="hero">
+<div class="wrap">
+<div class="copy">
+<small class="eyebrow">Gestión para pymes</small>
+<h1>IA aplicada a la gestión de <em>tu negocio.</em></h1>
+<p>Conectá tus ventas, el depósito y la facturación. Con Holo, tu asistente de IA, podés consultar los datos de tu negocio en una conversación.</p>
+<div class="actions"><button class="primary" data-demo>Ver demo <span>→</span></button><a href="#ia">Conocer la IA</a></div>
+</div></div>
+<img class="art" src="assets/portada.webp" alt="Dos personas preparan un pedido en el depósito y consultan las ventas en una computadora">
+</section>
+<section class="apps" id="apps" aria-label="Aplicaciones">
+<div class="wrap icons"></div>
+</section>
+<section class="wrap intro" id="ia">
+<div><small class="eyebrow">Inteligencia artificial</small>
+<h2>Preguntale a Holo.<br>Decidí con datos.</h2>
+<p>¿Qué producto conviene reponer primero? ¿Cuánto te queda por cobrar? Probá las consultas de ejemplo y mirá cómo responde Holo.</p>
+<a href="#ventas">Conocer el circuito de ventas →</a></div>
+<div class="panel" id="holo">
+<div class="top"><img src="assets/Holo.svg" alt="" width="49"><div><strong>Holo</strong><small>Asistente de IA</small></div><small class="example">Ejemplo</small></div>
+<div class="question"></div>
+<div class="reply" aria-live="polite"></div>
+<div class="tabs" aria-label="Ejemplos de consultas"><button>Ventas</button><button>Stock</button><button>Cobros</button></div>
+</div>
+</section>
+<section class="flow" id="ventas">
+<div class="wrap">
+<small class="eyebrow">Circuito de ventas</small>
+<h2>Del presupuesto a la factura</h2>
+<p>Seguí una venta de 24 remeras a Casa Norte. Elegí una etapa para ver qué pasa con el pedido.</p>
+<div class="steps">
+<button style="--tone:#7444dc;--wash:#eee6ff" aria-pressed="true">
+<svg viewBox="0 0 120 96" aria-hidden="true">
+<rect x="27" y="12" width="57" height="76" rx="8" fill="#c8b3ff" transform="rotate(-9 55 50)"/>
+<rect x="34" y="7" width="58" height="76" rx="8" fill="white" stroke="currentColor" stroke-width="3"/>
+<path d="M46 24h20M46 36h33M46 46h26M46 66h12" class="stroke"/>
+<path d="M64 65l29-38 11 9-30 38-14 4z" fill="currentColor"/><path d="M88 35l10 8" stroke="white" stroke-width="4"/>
+</svg>
+<strong>Presupuesto</strong><small>Cotizás la venta</small></button>
+<button style="--tone:#2063ce;--wash:#e1efff" aria-pressed="false">
+<svg viewBox="0 0 120 96" aria-hidden="true">
+<rect x="26" y="11" width="66" height="77" rx="10" fill="currentColor"/><rect x="32" y="17" width="54" height="65" rx="6" fill="white"/>
+<rect x="43" y="5" width="32" height="17" rx="6" fill="#86bbff"/>
+<path class="stroke" d="M43 36l4 4 7-8M63 36h12M43 54l4 4 7-8M63 54h12M43 70h16"/>
+<circle cx="85" cy="70" r="19" fill="currentColor"/><path class="stroke" style="color:white" d="M76 70l6 6 12-13"/>
+</svg>
+<strong>Pedido</strong><small>Preparás los productos</small></button>
+<button style="--tone:#b05307;--wash:#fff0da" aria-pressed="false">
+<svg viewBox="0 0 120 96" aria-hidden="true">
+<path d="M66 34h25l19 22v16H66" fill="#ef8516"/><path d="M78 41h10l12 14H78" fill="white"/>
+<rect x="9" y="21" width="64" height="51" rx="6" fill="#ffb634"/><path d="M10 61h63v11H10" fill="#ef8516"/>
+<path class="stroke" style="color:white" d="M25 42h30m-9-9 9 9-9 9"/>
+<g fill="white" stroke="#633918" stroke-width="7"><circle cx="30" cy="73" r="9"/><circle cx="89" cy="73" r="9"/></g>
+</svg>
+<strong>Remito</strong><small>Registrás la entrega</small></button>
+<button style="--tone:#008065;--wash:#d9f7ed" aria-pressed="false">
+<svg viewBox="0 0 120 96" aria-hidden="true">
+<path d="M26 8l8 5 8-5 8 5 8-5 8 5 8-5 9 5v74l-9-5-8 5-8-5-8 5-8-5-8 5-8-5z" fill="currentColor"/>
+<path class="stroke" style="color:white" d="M39 29h30M39 41h30M39 53h14"/>
+<circle cx="83" cy="64" r="23" fill="#67e4b6"/><path class="stroke" d="M90 55c-15-6-19 7-7 9s8 15-8 9M83 50v28"/>
+</svg>
+<strong>Factura</strong><small>Facturás lo entregado</small></button>
+</div>
+<div class="detail" aria-live="polite"><div><small>Ejemplo · Casa Norte</small><strong>Presupuesto #0042</strong></div><p>Cotizás 24 remeras a $ 15.000 cada una. Cuando el cliente acepta, aprobás el presupuesto y Holonet crea el pedido.</p><button aria-label="Siguiente etapa">→</button></div>
+</div></section>
+<section class="wrap depot" id="depositos">
+<div><small class="eyebrow">Depósitos</small><h2>¿Qué falta preparar?</h2>
+<p>El equipo de depósito ve los pedidos pendientes, revisa los productos y registra cuántos bultos quedan listos para entregar.</p>
+<a href="#ventas">Volver al circuito de ventas ↑</a></div>
+<div class="packing">
+<div class="row"><strong>Pedidos / Depósito</strong><small class="example">Ejemplo</small></div>
+<div class="row"><div><small>Pedido #0186</small><strong>Casa Norte</strong></div><small id="status">Pendiente</small></div>
+<div class="row product"><img src="assets/Stock.svg" alt="" width="46"><div>Remera negra · Talle M<small>24 unidades</small></div></div>
+<div class="row"><label for="packages">Cantidad de bultos</label><input id="packages" type="number" min="1" max="24" value="2" required></div>
+<button id="prepare">Marcar como preparado</button>
+<small id="result" aria-live="polite">Probá el cambio de estado con este pedido.</small>
+</div>
+</section>
+<section class="plans" id="planes"><div class="wrap">
+<small class="eyebrow">Planes</small><h2>¿Cómo trabajás hoy?</h2>
+<p>Elegí una propuesta para consultar el alcance y el precio.</p>
+<div class="tiers">
+<article><h3>Inicial</h3><p>Para quienes empiezan a organizar sus ventas.</p><ul><li>Clientes y productos</li><li>Presupuestos y pedidos</li><li>Facturación</li></ul><a href="mailto:soporte@holonet.com.ar?subject=Consulta%20plan%20Inicial">Consultar Inicial ↗</a></article>
+<article><h3>Gestión</h3><p>Para equipos que coordinan ventas y entregas.</p><ul><li>Todo lo de Inicial</li><li>Preparación en depósito</li><li>Remitos y control de stock</li></ul><a href="mailto:soporte@holonet.com.ar?subject=Consulta%20plan%20Gestion">Consultar Gestión ↗</a></article>
+<article><h3>Empresa</h3><p>Para negocios con varios canales de venta.</p><ul><li>Todo lo de Gestión</li><li>Mercado Libre y tienda online</li><li>Agentes de IA por área</li></ul><a href="mailto:soporte@holonet.com.ar?subject=Consulta%20plan%20Empresa">Consultar Empresa ↗</a></article>
+</div></div></section>
+</main>
+<footer><div class="wrap"><img class="logo" src="assets/blanco.svg" alt="Holonet"><a href="mailto:soporte@holonet.com.ar">soporte@holonet.com.ar</a></div></footer>
+<aside id="companion" aria-label="Asistente Holo">
+<button class="robot" data-demo aria-label="Preguntale a Holo" title="Preguntale a Holo" aria-haspopup="dialog"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path stroke="#112C54" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M50 32V18"/><rect x="5" y="30" width="90" height="59" rx="26" fill="#7347EB"/><path fill="#A680FF" d="M5 58Q5 30 32 30H68Q84 30 90 42L6 68Z"/><g transform="translate(22 44) scale(1)"><rect x="0" y="0" width="56" height="30" rx="15" fill="#112C54"/><g class="eyes"><rect x="13" y="8" width="8" height="14" rx="4" fill="#F3E9FF"/><rect x="35" y="8" width="8" height="14" rx="4" fill="#F3E9FF"/></g></g><path class="spark" fill="#824BFC" d="M50 1Q54 14 67 16Q54 19 50 32Q47 19 33 16Q46 14 50 1"/></svg></button>
+<button class="motion"></button>
+</aside>
+<dialog aria-labelledby="title"><button class="close" aria-label="Cerrar">×</button><img width="62" alt=""><h2 id="title"></h2><p></p><div class="options"></div></dialog>
+</body></html>
