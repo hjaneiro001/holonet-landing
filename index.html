@@ -13,11 +13,12 @@
 <script defer src="holo.js"></script>
 </head>
 <body id="inicio">
-<header><nav class="wrap">
+<header><nav class="wrap" aria-label="Navegación principal">
 <a href="#inicio"><img class="logo" src="assets/blanco.svg" alt="Holonet"></a>
-<div class="links"><a href="#ia">Inteligencia artificial</a><a href="#ventas">Ventas</a><a href="#depositos">Depósitos</a><a href="#planes">Planes</a><a href="#apps">Aplicaciones</a></div>
+<button class="menu-toggle" type="button" aria-controls="navigation-menu" aria-expanded="false" aria-label="Abrir menú"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line-top" d="M4 6h16"/><path class="menu-line-middle" d="M4 12h16"/><path class="menu-line-bottom" d="M4 18h16"/></svg></button>
+<div class="nav-menu" id="navigation-menu"><div class="links"><a href="#ia">Inteligencia artificial</a><a href="#ventas">Ventas</a><a href="#depositos">Depósitos</a><a href="#planes">Planes</a><a href="#contacto">Contacto</a></div>
 <div class="auth-actions"><button class="contact" type="button">Registrarse</button><button class="contact login" type="button" onclick= "window.location.href='https://holonet-frontend-production-33e1f237.up.railway.app'">Iniciar sesión</button></div>
-</nav></header>
+</div></nav></header>
 <main>
 <section class="hero">
 <div class="wrap">
@@ -32,18 +33,18 @@
 <section class="apps" id="apps" aria-label="Aplicaciones">
 <div class="wrap icons"></div>
 </section>
-<section class="wrap intro" id="ia">
-<div><small class="eyebrow">Inteligencia artificial</small>
-<h2>Preguntale a Holo.<br>Decidí con datos.</h2>
-<p>¿Qué producto conviene reponer primero? ¿Cuánto te queda por cobrar? Probá las consultas de ejemplo y mirá cómo responde Holo.</p>
-<a href="#ventas">Conocer el circuito de ventas →</a></div>
-<div class="panel" id="holo">
-<div class="top"><img src="assets/Holo.svg" alt="" width="49"><div><strong>Holo</strong><small>Asistente de IA</small></div><small class="example">Ejemplo</small></div>
-<div class="question"></div>
-<div class="reply" aria-live="polite"></div>
-<div class="tabs" aria-label="Ejemplos de consultas"><button>Ventas</button><button>Stock</button><button>Cobros</button></div>
-</div>
-</section>
+<section class="mobile-section" id="movil" aria-labelledby="mobile-title"><div class="wrap feature-grid">
+<div class="phone-scene"><div class="phone-demo demo-card">
+<div class="phone-camera" aria-hidden="true"></div><div class="demo-heading"><img src="assets/Holo.svg" alt="" width="34"><div><strong>Holo</strong><small>Holonet en tu celular</small></div><small class="example">Demo</small></div>
+<div class="voice-intro"><strong>Tu próximo pedido empieza con tu voz.</strong><p>Así se ve un pedido dictado desde la app web.</p></div>
+<div class="voice-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<button class="demo-button" id="dictate-order" type="button"><svg width="20" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg>Ver dictado de ejemplo</button>
+<div id="voice-transcript" class="voice-transcript" hidden>“Holo, registrá un pedido para Casa Norte de 24 remeras negras talle M, a 15 mil pesos cada una.”</div>
+<div id="voice-order" class="demo-result" hidden><strong>Pedido listo para confirmar</strong><dl><div><dt>Cliente</dt><dd>Casa Norte</dd></div><div><dt>Producto</dt><dd>Remera negra · M</dd></div><div><dt>Cantidad</dt><dd>24 unidades</dd></div><div><dt>Precio unitario</dt><dd>$ 15.000</dd></div><div><dt>Total</dt><dd>$ 360.000</dd></div></dl><button class="demo-button" id="confirm-voice-order" type="button">Confirmar pedido de ejemplo</button></div>
+<small id="voice-status" class="demo-caption" role="status">Demostración con datos de ejemplo. No usa tu micrófono.</small>
+</div><small class="phone-footnote">Desde el navegador de tu celular.</small></div>
+<div class="feature-copy"><small class="eyebrow">App web · Pedidos por voz</small><h2 id="mobile-title">Dictás el pedido.<br>Holo lo registra.</h2><p>Atendé al cliente y contale a Holo qué necesita. La IA organiza el cliente, los productos y las cantidades en un pedido que podés revisar y confirmar desde el celular.</p><ol class="feature-steps"><li><b>Le contás qué te pidieron</b><small>Cliente, productos, cantidades y precios, con tus palabras.</small></li><li><b>Holo arma el pedido</b><small>La información queda ordenada para que la revises.</small></li><li><b>Confirmás y seguís vendiendo</b><small>El pedido queda registrado para continuar el circuito de venta.</small></li></ol><a class="feature-link" href="#contacto">Quiero conocer Holonet →</a></div>
+</div></section>
 <section class="flow" id="ventas">
 <div class="wrap">
 <small class="eyebrow">Circuito de ventas</small>
@@ -97,6 +98,31 @@
 <small id="result" aria-live="polite">Probá el cambio de estado con este pedido.</small>
 </div>
 </section>
+<section class="supplier-section" id="proveedores" aria-labelledby="supplier-title"><div class="wrap feature-grid">
+<div class="feature-copy"><small class="eyebrow">Compras · Inteligencia artificial</small>
+<h2 id="supplier-title">Tus facturas de proveedores, sin cargar todo a mano.</h2>
+<p>Subí una foto o un PDF. Holo identifica el proveedor, los productos, los importes y los impuestos para que revises los datos antes de registrar la compra.</p>
+<ol class="feature-steps"><li><b>Subís la factura</b><small>Desde la computadora o con una foto del celular.</small></li><li><b>La IA lee los datos</b><small>Proveedor, comprobante, detalle e impuestos.</small></li><li><b>Revisás y confirmás</b><small>Tenés el control antes de registrar la compra.</small></li></ol>
+<a class="feature-link" href="#movil">También podés cargar pedidos con tu voz ↓</a></div>
+<div class="invoice-demo demo-card">
+<div class="demo-heading"><strong>Facturas de proveedores</strong><small class="example">Demo interactiva</small></div>
+<div class="invoice-paper"><div class="invoice-paper-heading"><div><small>Proveedor de ejemplo</small><strong>Textil del Sur</strong></div><b class="document-type">A</b></div><small>Factura 0003-00001248 · 17/12/2026</small><div class="invoice-line"><span>24 remeras negras · Talle M</span><b>$ 240.000</b></div><div class="invoice-line"><span>IVA 21%</span><b>$ 50.400</b></div><div class="invoice-line invoice-total"><span>Total</span><b>$ 290.400</b></div></div>
+<button class="demo-button" id="read-invoice" type="button"><img src="assets/Holo.svg" alt="" width="26">Leer factura de ejemplo con IA <span aria-hidden="true">→</span></button>
+<div id="invoice-result" class="demo-result" hidden><strong>Datos listos para revisar</strong><dl><div><dt>Proveedor</dt><dd>Textil del Sur</dd></div><div><dt>Comprobante</dt><dd>0003-00001248</dd></div><div><dt>Neto gravado</dt><dd>$ 240.000</dd></div><div><dt>IVA 21%</dt><dd>$ 50.400</dd></div><div><dt>Total</dt><dd>$ 290.400</dd></div></dl><small>En tu cuenta podés revisar y corregir los datos antes de confirmar.</small></div>
+<small id="invoice-status" class="demo-caption" role="status">Probá la lectura con esta factura de ejemplo.</small>
+</div></div></section>
+<section class="wrap intro" id="ia">
+<div><small class="eyebrow">Inteligencia artificial</small>
+<h2>Preguntale a Holo.<br>Decidí con datos.</h2>
+<p>¿Qué producto conviene reponer primero? ¿Cuánto te queda por cobrar? Probá las consultas de ejemplo y mirá cómo responde Holo.</p>
+<a href="#ventas">Conocer el circuito de ventas →</a></div>
+<div class="panel" id="holo">
+<div class="top"><img src="assets/Holo.svg" alt="" width="49"><div><strong>Holo</strong><small>Asistente de IA</small></div><small class="example">Ejemplo</small></div>
+<div class="question"></div>
+<div class="reply" aria-live="polite"></div>
+<div class="tabs" aria-label="Ejemplos de consultas"><button>Ventas</button><button>Stock</button><button>Cobros</button></div>
+</div>
+</section>
 <section class="plans" id="planes"><div class="wrap">
 <small class="eyebrow">Planes</small><h2>¿Cómo trabajás hoy?</h2>
 <p>Elegí una propuesta para consultar el alcance y el precio.</p>
@@ -105,6 +131,14 @@
 <article><h3>Gestión</h3><p>Para equipos que coordinan ventas y entregas.</p><ul><li>Todo lo de Inicial</li><li>Preparación en depósito</li><li>Remitos y control de stock</li></ul><a href="mailto:soporte@holonet.com.ar?subject=Consulta%20plan%20Gestion">Consultar Gestión ↗</a></article>
 <article><h3>Empresa</h3><p>Para negocios con varios canales de venta.</p><ul><li>Todo lo de Gestión</li><li>Mercado Libre y tienda online</li><li>Agentes de IA por área</li></ul><a href="mailto:soporte@holonet.com.ar?subject=Consulta%20plan%20Empresa">Consultar Empresa ↗</a></article>
 </div></div></section>
+<section class="contact-section" id="contacto" aria-labelledby="contact-title"><div class="wrap feature-grid">
+<div class="feature-copy"><small class="eyebrow">Contacto</small><h2 id="contact-title">Hablemos de<br>tu negocio.</h2><p>Contanos cómo trabajás y qué te gustaría resolver con Holonet.</p><a class="feature-link" href="mailto:soporte@holonet.com.ar">soporte@holonet.com.ar ↗</a><div class="contact-topics"><a href="#proveedores">Facturas con IA ↑</a><a href="#movil">Pedidos desde el celular ↑</a></div></div>
+<form id="contact-form" class="contact-form demo-card" aria-describedby="contact-note">
+<div class="form-fields"><label for="contact-name">Nombre y apellido<input id="contact-name" name="name" autocomplete="name" required maxlength="100" placeholder="Tu nombre"></label><label for="contact-company">Empresa<input id="contact-company" name="company" autocomplete="organization" maxlength="150" placeholder="Nombre de tu negocio"></label><label for="contact-email">Email<input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="200" placeholder="vos@tuempresa.com"></label><label for="contact-phone">Teléfono <small>(opcional)</small><input id="contact-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="Código de área y número"></label></div>
+<label for="contact-message">¿En qué podemos ayudarte?<textarea id="contact-message" name="message" rows="4" required maxlength="3000" placeholder="Contanos qué necesitás organizar en tu negocio."></textarea></label>
+<small id="contact-note">El envío del formulario estará disponible próximamente. Mientras tanto, escribinos por email.</small>
+<button class="demo-button" type="submit">Validar consulta <span aria-hidden="true">→</span></button><small id="contact-status" role="status"></small>
+</form></div></section>
 </main>
 <footer><div class="wrap"><img class="logo" src="assets/blanco.svg" alt="Holonet"><a href="mailto:soporte@holonet.com.ar">soporte@holonet.com.ar</a></div></footer>
 <aside id="companion" aria-label="Asistente Holo">

@@ -1,4 +1,25 @@
 const $ = s => document.querySelector(s)
+const menuToggle = $('.menu-toggle')
+const navigationMenu = $('#navigation-menu')
+function setMenuOpen(open, restoreFocus = false) {
+  navigationMenu.classList.toggle('is-open', open)
+  menuToggle.setAttribute('aria-expanded', String(open))
+  menuToggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú')
+  if (restoreFocus) menuToggle.focus()
+}
+menuToggle.onclick = () => setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true')
+navigationMenu.addEventListener('click', event => {
+  if (event.target.closest('a,button')) setMenuOpen(false)
+})
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+    setMenuOpen(false, true)
+  }
+})
+document.addEventListener('click', event => {
+  if (!event.target.closest('header nav')) setMenuOpen(false)
+})
+matchMedia('(max-width: 930px)').addEventListener('change', () => setMenuOpen(false))
 const examples=[
  ['¿Cómo vienen las ventas esta semana?','Vendiste un <b>24% más</b> que la semana pasada. El viernes fue tu mejor día.','Ventas de la semana','$ 1.240.000',['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'],[120,160,130,210,280,190,150],' mil'],
  ['¿Qué tengo que reponer primero?','Empezá por las <b>remeras negras</b>. Te quedan 6 y vendés 3 por día.','Stock para los próximos','2 días',['Remeras','Buzos','Jeans','Camisas'],[6,12,15,19],' unidades'],
@@ -69,3 +90,50 @@ $('#prepare').onclick = () => {
     ? 'Pedido preparado en ' + packagesInput.value + (packagesInput.valueAsNumber === 1 ? ' bulto.' : ' bultos.')
     : 'Probá el cambio de estado con este pedido.'
 }
+
+// Demos locales: no suben archivos, graban audio ni crean registros reales.
+const invoiceButton = $('#read-invoice')
+invoiceButton.onclick = () => {
+  const result = $('#invoice-result')
+  result.hidden = !result.hidden
+  invoiceButton.lastChild.textContent = result.hidden ? ' →' : ' ↑'
+  invoiceButton.setAttribute('aria-expanded', String(!result.hidden))
+  $('#invoice-status').textContent = result.hidden
+    ? 'Probá la lectura con esta factura de ejemplo.'
+    : 'Lectura de ejemplo completada. No se registró ninguna compra.'
+}
+invoiceButton.setAttribute('aria-controls', 'invoice-result')
+invoiceButton.setAttribute('aria-expanded', 'false')
+
+const dictateButton = $('#dictate-order')
+let voiceTimer
+dictateButton.onclick = () => {
+  clearTimeout(voiceTimer)
+  $('#voice-transcript').hidden = false
+  $('#voice-order').hidden = true
+  $('#voice-order > strong').textContent = 'Pedido listo para confirmar'
+  $('#confirm-voice-order').hidden = false
+  $('.voice-wave').classList.add('is-playing')
+  dictateButton.disabled = true
+  $('#voice-status').textContent = 'Holo está organizando el pedido de ejemplo…'
+  voiceTimer = setTimeout(() => {
+    $('.voice-wave').classList.remove('is-playing')
+    $('#voice-order').hidden = false
+    dictateButton.disabled = false
+    dictateButton.lastChild.textContent = ' Repetir ejemplo'
+    $('#voice-status').textContent = 'Revisá los datos y confirmá el pedido de ejemplo.'
+  }, 1600)
+}
+$('#confirm-voice-order').onclick = () => {
+  $('#voice-order > strong').textContent = 'Pedido de ejemplo registrado ✓'
+  $('#confirm-voice-order').hidden = true
+  $('#voice-status').textContent = 'Demo completada. El pedido no se guardó en una cuenta real.'
+}
+$('#contact-form').addEventListener('submit', event => {
+  event.preventDefault()
+  if (!event.currentTarget.reportValidity()) return
+  $('#contact-status').textContent = 'Los campos están completos. Tu consulta todavía no se envió; por ahora podés escribirnos a soporte@holonet.com.ar.'
+})
+$('#contact-form').addEventListener('input', () => {
+  $('#contact-status').textContent = ''
+})
