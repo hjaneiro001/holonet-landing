@@ -1,9 +1,9 @@
 #companion {
   --size: 74px;
-  position: fixed;
+  position: absolute;
   z-index: 8;
   right: 22px;
-  bottom: max(22px, env(safe-area-inset-bottom));
+  bottom: calc(var(--size) / -2);
   width: var(--size);
   height: var(--size);
   pointer-events: none;
@@ -44,8 +44,11 @@
 @keyframes shineHolo {50%{transform:scale(.75) rotate(45deg)}}
 @keyframes lookHolo {from{transform:translate(-6px,-2px)}to{transform:translate(6px,2px)}}
 @keyframes readHolo {to{top:84%}}
+@media(max-width:1050px){
+  #companion{bottom:calc(8px - var(--size))}
+}
 @media(max-width:780px){
-  #companion{--size:55px;right:13px;bottom:max(18px,env(safe-area-inset-bottom))}
+  #companion{--size:55px;right:13px}
   footer {padding-bottom:95px}
 }
 @media(prefers-reduced-motion:reduce){
